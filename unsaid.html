@@ -1,0 +1,972 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Things I Don't Say Enough ✦</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+  --bg: #080e1d;
+  --blue: #aebfe8;
+  --light: #e5eaff;
+  --muted: #aab7d3;
+  --gold: #e5d8b8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 50% 0%, #172747 0%, transparent 55%),
+    var(--bg);
+  color: var(--light);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .3;
+  z-index: -1;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, white 100%, transparent),
+    radial-gradient(1px 1px at 80% 30%, white 100%, transparent),
+    radial-gradient(2px 2px at 40% 70%, white 100%, transparent),
+    radial-gradient(1px 1px at 65% 85%, white 100%, transparent),
+    radial-gradient(1px 1px at 90% 90%, white 100%, transparent);
+  background-size: 250px 250px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 25px 15px;
+  position: relative;
+  z-index: 5;
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: white;
+}
+
+section {
+  padding: 90px 20px;
+  text-align: center;
+}
+
+.hero {
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 40px;
+}
+
+.moon {
+  font-size: 55px;
+  color: #e3eaff;
+  text-shadow: 0 0 35px #a8c2ff;
+  margin-bottom: 30px;
+  animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.eyebrow {
+  color: #aabce5;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+h1, h2, h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+}
+
+h1 {
+  font-size: clamp(48px, 9vw, 85px);
+  line-height: 1.05;
+  color: #edf1ff;
+  text-shadow: 0 0 30px #9db5e533;
+}
+
+h2 {
+  font-size: clamp(35px, 6vw, 52px);
+  margin-bottom: 18px;
+}
+
+.subtitle {
+  max-width: 530px;
+  margin: 20px auto;
+  color: var(--muted);
+  line-height: 2;
+  font-size: 14px;
+}
+
+button {
+  font-family: inherit;
+}
+
+.primary-btn {
+  margin-top: 25px;
+  padding: 13px 28px;
+  color: #edf2ff;
+  background: rgba(140, 164, 220, .12);
+  border: 1px solid #879dce;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.primary-btn:hover {
+  background: rgba(140, 164, 220, .25);
+  box-shadow: 0 0 25px #829ddc40;
+  transform: translateY(-2px);
+}
+
+.divider {
+  width: 65px;
+  height: 1px;
+  background: #9eafd966;
+  margin: 35px auto;
+}
+
+.timeline {
+  max-width: 650px;
+  margin: 50px auto;
+  text-align: left;
+  border-left: 1px solid #879dce66;
+  padding-left: 30px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 45px;
+}
+
+.timeline-item::before {
+  content: "✦";
+  position: absolute;
+  left: -37px;
+  top: 0;
+  color: #c4d4ff;
+  text-shadow: 0 0 12px #9db5ff;
+}
+
+.timeline-date {
+  color: #aebfe8;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.timeline-item h3 {
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.timeline-item p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 18px;
+  max-width: 850px;
+  margin: 45px auto;
+}
+
+.note {
+  min-height: 175px;
+  padding: 25px 20px;
+  border: 1px solid #a6b9e52a;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #172442aa, #0b1429cc);
+  cursor: pointer;
+  transition: .35s;
+}
+
+.note:hover {
+  transform: translateY(-5px);
+  border-color: #a6b9e580;
+  box-shadow: 0 10px 35px #0005;
+}
+
+.note-icon {
+  color: #c9d7ff;
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+
+.note h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.note p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.note .hidden-text {
+  display: none;
+  margin-top: 12px;
+  color: #e0e7ff;
+}
+
+.note.revealed .hidden-text {
+  display: block;
+  animation: fadeIn .7s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.letter {
+  max-width: 650px;
+  margin: 45px auto 0;
+}
+
+.envelope {
+  position: relative;
+  max-width: 430px;
+  margin: auto;
+  padding: 45px 25px;
+  border: 1px solid #a8bce566;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #1b2b4b, #101a30);
+  box-shadow: 0 15px 50px #0005;
+}
+
+.envelope-symbol {
+  font-size: 45px;
+  color: #d4e0ff;
+  margin-bottom: 15px;
+}
+
+.letter-content {
+  display: none;
+  text-align: left;
+  margin-top: 30px;
+  padding: 25px 15px 0;
+  border-top: 1px solid #a8bce544;
+  color: #c6d1eb;
+  line-height: 2.1;
+  font-size: 14px;
+  animation: fadeIn 1s ease;
+}
+
+.letter-content.show {
+  display: block;
+}
+
+.letter-content p {
+  margin-bottom: 17px;
+}
+
+.signature {
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-style: italic;
+  margin-top: 25px;
+}
+
+.music-player {
+  max-width: 420px;
+  margin: 40px auto 0;
+  padding: 25px;
+  border: 1px solid #a6b9e544;
+  border-radius: 18px;
+  background: #111d34;
+}
+
+.music-player p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 12px 0;
+}
+
+.music-player input {
+  width: 100%;
+  accent-color: #b9c9f2;
+  margin-top: 15px;
+}
+
+.music-btn {
+  background: transparent;
+  border: 1px solid #879dce;
+  color: var(--light);
+  padding: 10px 22px;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.final-section {
+  padding: 100px 20px 120px;
+}
+
+.memory-box {
+  position: relative;
+  max-width: 520px;
+  margin: 45px auto 0;
+  padding: 45px 25px;
+  overflow: hidden;
+  border-radius: 25px;
+  border: 1px solid rgba(177, 197, 255, .3);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(104, 132, 202, .22), transparent 55%),
+    linear-gradient(145deg, #172442, #0b1429, #080e1d);
+  box-shadow: 0 0 35px rgba(92, 120, 190, .12),
+    inset 0 0 35px rgba(155, 177, 235, .05);
+}
+
+.memory-box::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(190, 204, 255, .12);
+  border-radius: 18px;
+  pointer-events: none;
+}
+
+.box-stars {
+  color: #c6d4ff;
+  font-size: 18px;
+  letter-spacing: 8px;
+  margin-bottom: 35px;
+}
+
+.gift-icon {
+  width: 115px;
+  height: 105px;
+  margin: 0 auto 30px;
+  position: relative;
+  transition: .7s;
+}
+
+.gift-body {
+  position: absolute;
+  width: 100px;
+  height: 70px;
+  left: 8px;
+  bottom: 0;
+  background: linear-gradient(135deg, #526b9c, #263b67);
+  border: 1px solid #9eafd9;
+  border-radius: 5px;
+}
+
+.gift-body::before {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 100%;
+  background: #b8c9ee;
+  left: 42px;
+}
+
+.gift-lid {
+  position: absolute;
+  z-index: 2;
+  width: 115px;
+  height: 22px;
+  left: 0;
+  top: 24px;
+  background: linear-gradient(90deg, #8199ca, #526b9c);
+  border: 1px solid #c4d3f4;
+  border-radius: 4px;
+  transition: .8s;
+}
+
+.gift-lid span {
+  position: absolute;
+  left: 48px;
+  height: 100%;
+  width: 15px;
+  background: #d4def4;
+}
+
+.gift-bow {
+  position: absolute;
+  top: 0;
+  left: 47px;
+  z-index: 3;
+  color: #e1eaff;
+  font-size: 27px;
+}
+
+.box-caption {
+  color: #aebcdd;
+  font-size: 13px;
+  letter-spacing: 1px;
+  margin-bottom: 25px;
+}
+
+.memory-box.opened .gift-lid {
+  transform: translate(25px, -45px) rotate(25deg);
+}
+
+.memory-box.opened .gift-icon {
+  transform: scale(.85);
+}
+
+.memory-box button {
+  position: relative;
+  z-index: 2;
+  background: rgba(140, 164, 220, .13);
+  border: 1px solid #879dce;
+  padding: 13px 25px;
+  border-radius: 30px;
+  color: #edf2ff;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.memory-box button:hover {
+  background: rgba(140, 164, 220, .28);
+  box-shadow: 0 0 25px #829ddc40;
+}
+
+.final-message {
+  display: none;
+  position: relative;
+  margin: 35px auto 0;
+  padding: 30px 15px;
+  border-top: 1px solid #a9bce344;
+}
+
+.final-message.show {
+  display: block;
+  animation: messageReveal 1.5s ease forwards;
+}
+
+.message-moon {
+  font-size: 35px;
+  color: #e4eaff;
+  margin-bottom: 15px;
+  text-shadow: 0 0 25px #b7caff;
+}
+
+.message-heading {
+  color: #d5dfff;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 24px;
+  margin-bottom: 18px;
+}
+
+.final-message p {
+  color: #c1cce8;
+  font-size: 14px;
+  line-height: 2;
+  margin-bottom: 18px;
+}
+
+.final-message .last-line {
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 21px;
+  margin-top: 25px;
+}
+
+.closing-star {
+  color: #d5dfff;
+  font-size: 22px;
+  margin-top: 20px;
+}
+
+@keyframes messageReveal {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  color: #7787aa;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 600px) {
+  nav { gap: 17px; }
+  nav a { font-size: 10px; }
+  section { padding: 70px 18px; }
+  .hero { min-height: 78vh; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#beginning">BEGINNING</a>
+  <a href="#little-things">LITTLE THINGS</a>
+  <a href="#letter">THE LETTER</a>
+</nav>
+
+<section class="hero" id="beginning">
+  <div class="moon">☾</div>
+  <p class="eyebrow">A little corner of the universe</p>
+  <h1>Things I Don't Say<br>Enough</h1>
+  <div class="divider"></div>
+  <p class="subtitle">
+    Some people quietly become a part of your everyday life.
+    And somewhere along the way, they become someone you
+    wouldn't want to imagine your days without.
+  </p>
+  <a href="#timeline">
+    <button class="primary-btn">A little journey ✦</button>
+  </a>
+</section>
+
+<section id="timeline">
+  <p class="eyebrow">Our little timeline</p>
+  <h2>Somewhere along the way...</h2>
+  <p class="subtitle">
+    Not every important story begins with a big moment.
+    Sometimes it starts with a simple conversation.
+  </p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-date">11 MARCH 2026</div>
+      <h3>The first conversation</h3>
+      <p>
+        The day I first messaged you. I had no idea that
+        one little conversation would turn into something
+        this meaningful.
+      </p>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">SOMEWHERE AFTER THAT</div>
+      <h3>Getting comfortable</h3>
+      <p>
+        The conversations got longer, the silences got easier,
+        and talking to you slowly became a part of my routine.
+      </p>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">THE LITTLE MOMENTS</div>
+      <h3>More than just conversations</h3>
+      <p>
+        Sharing secrets, listening, explaining things,
+        laughing, disagreeing and finding our way back.
+        All those little things started to matter.
+      </p>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">RIGHT NOW</div>
+      <h3>Still glad it's you</h3>
+      <p>
+        I don't know what every tomorrow will look like,
+        but I know I'm grateful that our paths crossed.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="little-things">
+  <p class="eyebrow">Things you might not know</p>
+  <h2>A few little reminders</h2>
+  <p class="subtitle">
+    Tap each one. Some things deserve to be said,
+    even if I don't say them often.
+  </p>
+
+  <div class="notes-grid">
+
+    <div class="note" onclick="revealNote(this)">
+      <div class="note-icon">☾</div>
+      <h3>You listen</h3>
+      <p>There's something comforting about that.</p>
+      <div class="hidden-text">
+        You make it easy to talk, and I hope you know
+        how much I appreciate having someone who listens.
+      </div>
+    </div>
+
+    <div class="note" onclick="revealNote(this)">
+      <div class="note-icon">✧</div>
+      <h3>Your perspective</h3>
+      <p>You explain without making things awkward.</p>
+      <div class="hidden-text">
+        You explain things patiently, without ever making
+        me feel silly for not knowing something.
+      </div>
+    </div>
+
+    <div class="note" onclick="revealNote(this)">
+      <div class="note-icon">⌁</div>
+      <h3>Your eye for things</h3>
+      <p>You're genuinely good at photography.</p>
+      <div class="hidden-text">
+        You have a way of noticing little details
+        that other people might miss. Keep that.
+      </div>
+    </div>
+
+    <div class="note" onclick="revealNote(this)">
+      <div class="note-icon">♡</div>
+      <h3>Your efforts</h3>
+      <p>I notice more than I say.</p>
+      <div class="hidden-text">
+        I know you sometimes put in more effort than I do.
+        I don't want that to go unnoticed, and I want
+        to do better at showing up for you too.
+      </div>
+    </div>
+
+    <div class="note" onclick="revealNote(this)">
+      <div class="note-icon">✦</div>
+      <h3>Even the disagreements</h3>
+      <p>We don't always agree.</p>
+      <div class="hidden-text">
+        We sometimes fight over the smallest things,
+        but I'm glad we find a way to sort them out.
+        I never want a silly argument to make you
+        question your place in my life.
+      </div>
+    </div>
+
+    <div class="note" onclick="revealNote(this)">
+      <div class="note-icon">∞</div>
+      <h3>Simply you</h3>
+      <p>There's no complicated reason.</p>
+      <div class="hidden-text">
+        You're one of the best parts of this year.
+        You're a favourite person, and I'm genuinely
+        glad I got to know you.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="letter">
+  <p class="eyebrow">Something from the heart</p>
+  <h2>A letter for you</h2>
+  <p class="subtitle">
+    I don't always know how to put these things into words.
+    So I wrote them down instead.
+  </p>
+
+  <div class="letter">
+    <div class="envelope">
+      <div class="envelope-symbol">✉</div>
+      <p class="eyebrow">A letter you can keep</p>
+      <p style="color:#c2cee8;font-size:13px;margin:15px 0 25px;">
+        There's something I want you to read.
+      </p>
+
+      <button class="primary-btn" id="letterBtn" onclick="openLetter()">
+        Open this letter ♡
+      </button>
+
+      <div class="letter-content" id="letterContent">
+        <p>Hey you,</p>
+
+        <p>
+          I don't think I say this enough, but I'm genuinely
+          grateful to have you in my life.
+        </p>
+
+        <p>
+          You're one of those people I can talk to comfortably.
+          We've shared secrets, random conversations, serious
+          talks and probably more little moments than I can count.
+        </p>
+
+        <p>
+          I know I haven't always been the easiest person.
+          There have been times when I've hurt you, and I do
+          regret that. I can't change those moments, but I can
+          try to be more thoughtful and do better from here.
+        </p>
+
+        <p>
+          I notice the effort you put into this friendship.
+          I might not always express it properly, but it matters
+          to me. I want you to feel appreciated too, not just
+          be the person who keeps showing up.
+        </p>
+
+        <p>
+          You're a good listener, a patient explainer,
+          a talented photographer and, most importantly,
+          someone whose presence makes my days a little better.
+        </p>
+
+        <p>
+          We might disagree sometimes. We might misunderstand
+          each other. But I hope we keep choosing to understand
+          each other instead of letting small things become
+          bigger than they need to be.
+        </p>
+
+        <p>
+          I hope you stay in my life for a long time.
+          And I hope I make you feel as valued as you make me feel.
+        </p>
+
+        <p>
+          Thank you for being you.
+        </p>
+
+        <div class="signature">With lots of appreciation ♡</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">A little midnight atmosphere</p>
+  <h2>Stay for a moment</h2>
+  <p class="subtitle">
+    A quiet little sound for this corner of the universe.
+  </p>
+
+  <div class="music-player">
+    <div style="font-size:30px;color:#dce6ff;">♫</div>
+    <h3 style="font-size:25px;margin-top:10px;">
+      Midnight ambience
+    </h3>
+    <p>Soft, peaceful sounds for a quiet moment.</p>
+
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+      Play ambience ♫
+    </button>
+
+    <p style="margin-top:22px;">Volume</p>
+    <input
+      type="range"
+      id="volume"
+      min="0"
+      max="100"
+      value="25"
+      oninput="changeVolume(this.value)"
+    >
+  </div>
+</section>
+
+<section class="final-section">
+  <p class="eyebrow">A little something before you go</p>
+  <h2>One last thing...</h2>
+  <p class="subtitle">
+    I saved one last little thought for you.
+    Open it when you're ready.
+  </p>
+
+  <div class="memory-box" id="memoryBox">
+    <div class="box-stars">✦　 ·　 ✧　 ·　 ✦</div>
+
+    <div class="gift-icon" id="giftIcon">
+      <div class="gift-lid"><span></span></div>
+      <div class="gift-body"></div>
+      <div class="gift-bow">♡</div>
+    </div>
+
+    <p class="box-caption" id="boxCaption">
+      A little reminder, just for you
+    </p>
+
+    <button id="surpriseBtn" onclick="openSurprise()">
+      Open your final surprise ✧
+    </button>
+
+    <div class="final-message" id="finalMessage">
+      <div class="message-moon">☾</div>
+      <div class="message-heading">If you ever forget...</div>
+
+      <p>
+        You are appreciated.<br>
+        You are important.<br>
+        And your presence makes a difference.
+      </p>
+
+      <p>
+        Thank you for being one of the
+        most beautiful parts of this year.
+      </p>
+
+      <p class="last-line">
+        I'm genuinely glad I met you. ♡
+      </p>
+
+      <div class="closing-star">✦</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  MADE OF LITTLE THOUGHTS & A LOT OF APPRECIATION ✦
+  <br>
+  ~ vee
+</footer>
+
+<script>
+/* Hidden appreciation notes */
+function revealNote(card) {
+  card.classList.toggle("revealed");
+}
+
+/* Opening the letter */
+function openLetter() {
+  const letter = document.getElementById("letterContent");
+  const button = document.getElementById("letterBtn");
+
+  letter.classList.toggle("show");
+
+  if (letter.classList.contains("show")) {
+    button.textContent = "Close this letter";
+  } else {
+    button.textContent = "Open this letter ♡";
+  }
+}
+
+/* Final surprise box */
+function openSurprise() {
+  const box = document.getElementById("memoryBox");
+  const message = document.getElementById("finalMessage");
+  const button = document.getElementById("surpriseBtn");
+  const caption = document.getElementById("boxCaption");
+
+  if (box.classList.contains("opened")) return;
+
+  box.classList.add("opened");
+  button.style.display = "none";
+  caption.textContent = "A little something from my heart...";
+
+  setTimeout(() => {
+    message.classList.add("show");
+  }, 900);
+}
+
+/* Soft synthesized midnight ambience */
+let audioContext = null;
+let masterGain = null;
+let noiseSource = null;
+let musicPlaying = false;
+
+function createAmbience() {
+  audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+  masterGain = audioContext.createGain();
+  masterGain.gain.value = 0.25;
+  masterGain.connect(audioContext.destination);
+
+  // Soft filtered noise
+  const bufferSize = audioContext.sampleRate * 3;
+  const buffer = audioContext.createBuffer(
+    1,
+    bufferSize,
+    audioContext.sampleRate
+  );
+
+  const data = buffer.getChannelData(0);
+
+  for (let i = 0; i < bufferSize; i++) {
+    data[i] = (Math.random() * 2 - 1) * 0.12;
+  }
+
+  noiseSource = audioContext.createBufferSource();
+  noiseSource.buffer = buffer;
+  noiseSource.loop = true;
+
+  const filter = audioContext.createBiquadFilter();
+  filter.type = "lowpass";
+  filter.frequency.value = 450;
+
+  const noiseGain = audioContext.createGain();
+  noiseGain.gain.value = 0.35;
+
+  noiseSource.connect(filter);
+  filter.connect(noiseGain);
+  noiseGain.connect(masterGain);
+
+  noiseSource.start();
+
+  // Gentle low tones
+  [110, 164.81, 220].forEach((frequency, index) => {
+    const oscillator = audioContext.createOscillator();
+    const toneGain = audioContext.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.value = frequency;
+    toneGain.gain.value = index === 0 ? 0.035 : 0.015;
+
+    oscillator.connect(toneGain);
+    toneGain.connect(masterGain);
+    oscillator.start();
+  });
+}
+
+async function toggleMusic() {
+  const button = document.getElementById("musicBtn");
+
+  if (!audioContext) {
+    createAmbience();
+    musicPlaying = true;
+  } else if (musicPlaying) {
+    await audioContext.suspend();
+    musicPlaying = false;
+  } else {
+    await audioContext.resume();
+    musicPlaying = true;
+  }
+
+  button.textContent = musicPlaying
+    ? "Pause ambience ❚❚"
+    : "Play ambience ♫";
+}
+
+function changeVolume(value) {
+  if (masterGain) {
+    masterGain.gain.value = value / 100;
+  }
+}
+</script>
+
+</body>
+</html>
